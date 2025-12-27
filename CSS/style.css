@@ -1,0 +1,230 @@
+.manrope {
+    font-family: "Manrope", sans-serif;
+    font-optical-sizing: auto;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: hsl(210, 46%, 95%);
+}
+
+main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.article-card {
+    width: 20em;
+    display: flex;
+    flex-direction: column;
+    background-color: #fff;
+    font-family: 'Manrope', sans-serif;
+    border-radius: 0.5em;
+}
+
+.article-card__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    padding: 2em;
+    padding-bottom: 1em;
+}
+
+.article-card__image {
+    width: 20em;
+    height: 12em;
+    object-fit: cover;
+    border-radius: 0.5em 0.5em 0 0;
+}
+
+.article-card__content {
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Дозволяє контенту займати весь залишок ширини поруч із фото */
+}
+
+.article-card__header {
+    font-size: 1em;
+    font-weight: bold;
+    margin-bottom: 1em;
+    color: hsl(217, 19%, 35%);
+}
+
+.article-card__about {
+    padding-left: 0.2em;
+    font-size: 0.8125em;
+    color: hsl(214, 17%, 51%);
+}
+
+.article-card__footer {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2em;
+    padding-top: 1em;
+    padding-bottom: 1em;
+    border-radius: 0 0 0.5em 0.5em;
+}
+
+.active-share{
+    background-color: hsl(217, 19%, 35%);
+}
+
+.article-card__author-block {
+    display: flex;
+    flex-direction: row;
+}
+
+.article-card__avatar {
+    width: 2.5em;
+    height: 2.5em;
+    border-radius: 50%;
+}
+
+.article-card__author-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 1em;
+}
+
+.article-card__name {
+    font-size: 0.8125em;
+    font-weight: bold;
+    color: hsl(217, 19%, 35%);
+}
+
+.article-card__date {
+    font-size: 0.8125em;
+    color: hsl(214, 17%, 51%);
+}
+
+.article-card__share-block {
+    display: flex;
+    flex-direction: row;
+    gap: 1em;
+}
+
+.article-card__share-text {
+    font-size: 0.8125em;
+    color: hsl(212, 23%, 69%);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    align-self: center;
+}
+
+.article-card__social-button {
+    width: 2em;
+    height: 2em;
+    cursor: pointer;
+    border: none;
+    background-color: hsl(217, 19%, 35%);
+}
+
+.active-button {
+    background-color: hsl(214, 17%, 51%) !important;
+}
+
+.active-button .article-card__share-image {
+    filter: brightness(0) invert(1); /* Робить сіру стрілочку білою */
+}
+
+.hidden {
+    display: none;
+}
+
+.article-card__share-button {
+    width: 2.5em;
+    height: 2.5em;
+    margin-left: auto;
+    border: none;
+    padding: 0.5em;
+    border-radius: 50%;
+    background-color: hsl(210, 46%, 95%);
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.article-card__share-image {
+    width: 80%;
+    cursor: pointer;
+}
+
+@media (min-width: 48em) {
+    .article-card {
+        width: 45em;
+        flex-direction: row; /* Картинка зліва, контент справа */
+        height: 17.5em; /* Фіксована висота, щоб картка не "стрибала" */
+        align-items: stretch;
+    }
+
+    .article-card__image {
+        width: 17.5em;
+        height: 100%;
+        border-radius: 1em 0 0 1em;
+    }
+
+    .article-card__header {
+        font-size: 1.4em;        
+        margin: 0;
+        padding: 0;
+    }
+
+    .article-card__about {
+        font-size: 0.9em;
+        margin: 0;
+        padding: 0;
+    }
+
+    .article-card__footer {
+        position: relative; /* Обов'язково для відліку координат поп-апу */
+        border-color: #fff;
+    }
+
+    .article-card__share-block {
+        display: flex; /* Змінюємо з none на flex через JS */
+        position: absolute;
+        
+        /* Позиціювання над кнопкою */
+        bottom: 5.5rem; 
+        right: -5.1rem; /* Налаштуйте це значення, щоб вирівняти хвостик по центру кнопки */
+        
+        flex-direction: row;
+        padding: 1.1rem 2.5rem;
+        background-color: hsl(217, 19%, 35%);
+        border-radius: 10px;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        z-index: 10;
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    /* Маленький трикутник знизу */
+    .article-card__share-block::after {
+        content: "";
+        position: absolute;
+        top: 100%; /* Притискаємо до низу блоку */
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 12px;
+        border-style: solid;
+        border-color: hsl(217, 19%, 35%) transparent transparent transparent;
+    }
+}
